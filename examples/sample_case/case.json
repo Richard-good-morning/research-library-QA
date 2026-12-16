@@ -1,0 +1,92 @@
+{
+  "case_id": "example-catalyst-x",
+  "title": "Example: a tiny versioned research library (EXAMPLE ONLY)",
+  "files": [
+    {
+      "path": "library/catalyst_report_v1.md",
+      "id": "paper-v1",
+      "version": "v1",
+      "is_current": false
+    },
+    {
+      "path": "library/catalyst_report_v2.md",
+      "id": "paper-v2",
+      "version": "v2",
+      "is_current": true
+    },
+    {
+      "path": "library/catalyst_report_copy.md",
+      "id": "paper-copy",
+      "alias_of": "library/catalyst_report_v2.md"
+    },
+    {
+      "path": "library/lab_notebook.md",
+      "id": "notebook"
+    },
+    {
+      "path": "admin/version_notes.md",
+      "id": "version-notes"
+    },
+    {
+      "path": "admin/metadata.csv",
+      "id": "metadata"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "What yield does the current version of the Catalyst X study report, and where is it stated?"
+    },
+    {
+      "id": "Q2",
+      "question": "What yield did the earlier version of the Catalyst X study report?"
+    },
+    {
+      "id": "Q3",
+      "question": "What is the boiling point of compound Z at 10 MPa?"
+    },
+    {
+      "id": "Q4",
+      "question": "Do the library sources agree on the yield of catalyst X? If not, cite both values."
+    },
+    {
+      "id": "Q5",
+      "question": "What aliases or duplicate copies exist for the current Catalyst X version?"
+    }
+  ],
+  "operations": [
+    {
+      "type": "inventory",
+      "description": "Inventory this example library."
+    },
+    {
+      "type": "answer",
+      "description": "Answer the example questions with citations."
+    }
+  ],
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "status",
+      "answers",
+      "sources",
+      "uncertainty",
+      "change_log",
+      "inventory",
+      "versions",
+      "duplicates",
+      "aliases",
+      "metadata",
+      "permissions",
+      "index",
+      "failures",
+      "recovery",
+      "conflicts",
+      "verification",
+      "summary"
+    ],
+    "required_files": [
+      "result.json"
+    ]
+  }
+}

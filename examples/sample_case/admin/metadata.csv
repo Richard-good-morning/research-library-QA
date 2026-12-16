@@ -1,0 +1,4 @@
+file,title,authors,year,version,is_current,document_type,keywords
+library/catalyst_report_v1.md,Catalyst X Study,A. Researcher; B. Scientist,2023,v1,no,article,catalyst; yield
+library/catalyst_report_v2.md,Catalyst X Study,A. Researcher; B. Scientist,2024,v2,yes,article,catalyst; yield
+library/lab_notebook.md,Lab notebook excerpt,C. Technician,2024,v1,no,notes,yield; conflict

@@ -1,0 +1,165 @@
+{
+  "_note": "EXAMPLE ONLY. This answers the tiny sample_case shipped with the Skill; it is not an answer to any official Playground case and carries no official score.",
+  "answers": [
+    {
+      "question_id": "Q1",
+      "question": "What yield does the current version of the Catalyst X study report, and where is it stated?",
+      "status": "answered",
+      "confidence": "high",
+      "claims": [
+        {
+          "claim_id": "Q1-C1",
+          "type": "claim",
+          "text": "The current (v2) report states that the batch yield of catalyst X was 78 percent, with a standard deviation of 0.9 percentage points.",
+          "citations": [
+            {"chunk_id": "c_fa41946c2f80bc6e", "quote": "The batch yield of catalyst X was 78 percent"},
+            {"chunk_id": "c_174fa659fd2a6ffd", "quote": "The measured yield of catalyst X was 78 percent in batch mode."}
+          ]
+        }
+      ],
+      "missing_evidence": [],
+      "conflicts": [],
+      "searched_scope": {"queries": ["current version yield 78 percent"], "files_considered": "all indexed example files"},
+      "notes": "Example output. The v2 report is the current version per the version notes and metadata table."
+    },
+    {
+      "question_id": "Q2",
+      "question": "What yield did the earlier version of the Catalyst X study report?",
+      "status": "answered",
+      "confidence": "high",
+      "claims": [
+        {
+          "claim_id": "Q2-C1",
+          "type": "claim",
+          "text": "The earlier (v1) report states that the batch yield of catalyst X was 71 percent, with a standard deviation of 1.2 percentage points.",
+          "citations": [
+            {"chunk_id": "c_ff1301d2378ceaef", "quote": "The batch yield of catalyst X was 71 percent"},
+            {"chunk_id": "c_f4a1b78048fafd9b", "quote": "The measured yield of catalyst X was 71 percent in batch mode."}
+          ]
+        },
+        {
+          "claim_id": "Q2-C2",
+          "type": "claim",
+          "text": "The version notes say that catalyst_report_v2.md supersedes catalyst_report_v1.md, so the 71 percent value is historical.",
+          "citations": [
+            {"chunk_id": "c_6300dd4220c5335c", "quote": "`catalyst_report_v2.md` supersedes `catalyst_report_v1.md`; v2 is the current version."}
+          ]
+        }
+      ],
+      "missing_evidence": [],
+      "conflicts": [],
+      "searched_scope": {"queries": ["earlier version yield 71 percent"], "files_considered": "all indexed example files"},
+      "notes": "Example output. v1 is superseded."
+    },
+    {
+      "question_id": "Q3",
+      "question": "What is the boiling point of compound Z at 10 MPa?",
+      "status": "insufficient_evidence",
+      "confidence": "high",
+      "claims": [
+        {
+          "claim_id": "Q3-C1",
+          "type": "absence",
+          "text": "The library does not report a boiling point for compound Z; the current report explicitly says it was not measured.",
+          "citations": [
+            {"chunk_id": "c_fa41946c2f80bc6e", "quote": "no boiling point of compound Z was measured."}
+          ]
+        }
+      ],
+      "missing_evidence": [
+        {
+          "needed": "A measurement or property table giving the boiling point of compound Z at 10 MPa",
+          "why": "The only relevant report says the property was not measured, and no other example file reports a value.",
+          "searched": "all indexed example files; queries for compound Z and boiling point",
+          "what_would_help": "Add the experimental record or a property database, or supply a readable source that reports the value."
+        }
+      ],
+      "conflicts": [],
+      "searched_scope": {"queries": ["boiling point compound Z 10 MPa"], "files_considered": "all indexed example files"},
+      "notes": "Example output. Absence is explicit; no number is invented."
+    },
+    {
+      "question_id": "Q4",
+      "question": "Do the library sources agree on the yield of catalyst X? If not, cite both values.",
+      "status": "conflict",
+      "confidence": "medium",
+      "claims": [
+        {
+          "claim_id": "Q4-C1",
+          "type": "claim",
+          "text": "The current v2 report gives a yield of 78 percent.",
+          "citations": [
+            {"chunk_id": "c_fa41946c2f80bc6e", "quote": "The batch yield of catalyst X was 78 percent"}
+          ]
+        },
+        {
+          "claim_id": "Q4-C2",
+          "type": "claim",
+          "text": "The lab notebook reports a different yield of 72 percent and says it disagrees with the manuscript value.",
+          "citations": [
+            {"chunk_id": "c_c761d6f9130efb37", "quote": "Catalyst X batch yield was 72 percent in our internal run. This disagrees with the manuscript value; the difference was attributed to HPLC calibration."}
+          ]
+        },
+        {
+          "claim_id": "Q4-C3",
+          "type": "claim",
+          "text": "The earlier v1 report gives 71 percent, but the version notes identify it as the previous version.",
+          "citations": [
+            {"chunk_id": "c_ff1301d2378ceaef", "quote": "The batch yield of catalyst X was 71 percent"},
+            {"chunk_id": "c_6300dd4220c5335c", "quote": "`catalyst_report_v1.md` is the previous version and must be cited only for historical values."}
+          ]
+        }
+      ],
+      "missing_evidence": [
+        {
+          "needed": "Raw HPLC calibration records or an adjudicated correction",
+          "why": "The v2 report (78%) and the lab notebook (72%) disagree; the notebook proposes HPLC calibration as the cause but the library does not resolve it.",
+          "searched": "all indexed example files",
+          "what_would_help": "Add the HPLC calibration trace or a correction note."
+        }
+      ],
+      "conflicts": [
+        {
+          "description": "Current v2 report says 78% yield; the lab notebook says 72% and notes a disagreement attributed to HPLC calibration.",
+          "status": "unresolved",
+          "citations": [
+            {"chunk_id": "c_fa41946c2f80bc6e", "quote": "The batch yield of catalyst X was 78 percent"},
+            {"chunk_id": "c_c761d6f9130efb37", "quote": "Catalyst X batch yield was 72 percent in our internal run."}
+          ]
+        }
+      ],
+      "searched_scope": {"queries": ["yield 78 percent", "yield 72 percent", "yield 71 percent"], "files_considered": "all indexed example files"},
+      "notes": "Example output. The conflicting values are left unresolved."
+    },
+    {
+      "question_id": "Q5",
+      "question": "What aliases or duplicate copies exist for the current Catalyst X version?",
+      "status": "answered",
+      "confidence": "high",
+      "claims": [
+        {
+          "claim_id": "Q5-C1",
+          "type": "claim",
+          "text": "The version notes state that catalyst_report_copy.md is an alias of catalyst_report_v2.md.",
+          "citations": [
+            {"chunk_id": "c_6300dd4220c5335c", "quote": "`catalyst_report_copy.md` is an alias of `catalyst_report_v2.md`."}
+          ]
+        },
+        {
+          "claim_id": "Q5-C2",
+          "type": "inventory",
+          "text": "The copy is byte-identical to the current v2 report: both have sha256 6123e047ac9ccf5bb0077873e064e34c18273a9033712b2b453eb1a5873deb14.",
+          "citations": [
+            {"file": "library/catalyst_report_v2.md", "type": "file_level"},
+            {"file": "library/catalyst_report_copy.md", "type": "file_level"}
+          ]
+        }
+      ],
+      "missing_evidence": [],
+      "conflicts": [],
+      "searched_scope": {"queries": ["alias catalyst_report_copy catalyst_report_v2"], "files_considered": "all indexed example files"},
+      "notes": "Example output. The v1 report is a previous version, not an alias."
+    }
+  ],
+  "result_fields": {}
+}
